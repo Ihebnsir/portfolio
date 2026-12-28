@@ -59,7 +59,8 @@ test('CV language menu opens, navigates its options, and closes with Escape', ()
 
   fireEvent.click(button);
   expect(button).toHaveAttribute('aria-expanded', 'true');
-  const menu = within(hero).getByRole('menu', { name: 'Choose a CV language' });
+  const menu = screen.getByRole('menu', { name: 'Choose a CV language' });
+  expect(menu.parentElement).toBe(document.body);
   const options = within(menu).getAllByRole('menuitem');
 
   expect(options).toHaveLength(2);
@@ -78,7 +79,7 @@ test('CV language menu opens, navigates its options, and closes with Escape', ()
 
   expect(button).toHaveAttribute('aria-expanded', 'false');
   expect(button).toHaveFocus();
-  expect(within(hero).queryByRole('menu')).not.toBeInTheDocument();
+  expect(screen.queryByRole('menu')).not.toBeInTheDocument();
 });
 
 test('CV language menu closes on outside click and after selecting an option', () => {
@@ -92,8 +93,24 @@ test('CV language menu closes on outside click and after selecting an option', (
   expect(button).toHaveFocus();
 
   fireEvent.click(button);
-  fireEvent.click(within(contact).getByRole('menuitem', { name: /français/i }));
+  fireEvent.click(screen.getByRole('menuitem', { name: /français/i }));
   expect(button).toHaveAttribute('aria-expanded', 'false');
+  expect(button).toHaveFocus();
+});
+
+test('CV language menu closes on scroll and resize', () => {
+  render(<App />);
+  const button = screen.getAllByRole('button', { name: 'Download CV' })[1];
+
+  fireEvent.click(button);
+  expect(screen.getByRole('menu')).toBeInTheDocument();
+  fireEvent.scroll(window);
+  expect(screen.queryByRole('menu')).not.toBeInTheDocument();
+  expect(button).toHaveFocus();
+
+  fireEvent.click(button);
+  fireEvent.resize(window);
+  expect(screen.queryByRole('menu')).not.toBeInTheDocument();
   expect(button).toHaveFocus();
 });
 
