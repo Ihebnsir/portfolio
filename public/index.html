@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script>
+      // Dark by default; apply a saved light theme before first paint.
+      try {
+        if (localStorage.getItem('theme') === 'light') document.documentElement.dataset.theme = 'light';
+      } catch (e) {}
+      // Home page only: start the hero portrait download before the app runs.
+      // srcset and sizes match the <img> in components/home/Hero.jsx.
+      if (location.pathname === '%PUBLIC_URL%/' || location.pathname === '/') {
+        var hero = document.createElement('link');
+        hero.rel = 'preload';
+        hero.as = 'image';
+        hero.setAttribute('imagesrcset', '%PUBLIC_URL%/portrait-440.webp 440w, %PUBLIC_URL%/portrait-880.webp 880w');
+        hero.setAttribute('imagesizes', '(min-width: 1024px) 400px, 200px');
+        hero.setAttribute('fetchpriority', 'high');
+        document.head.appendChild(hero);
+      }
+    </script>
+    <title>Iheb Ncir | Telecommunications Engineering Student & Full-Stack Developer</title>
+    <meta name="description" content="Iheb Ncir, second-year telecommunications engineering student at ENET'Com Sfax and full-stack developer. Projects in web security, machine-learning intrusion detection and full-stack web apps. Open to engineering internships." />
+    <link rel="canonical" href="https://ihebncir.tech/" />
+    <meta name="theme-color" content="#0b1220" />
+    <link rel="icon" href="%PUBLIC_URL%/favicon.ico" />
+    <link rel="apple-touch-icon" href="%PUBLIC_URL%/logo192.png" />
+    <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
+
+    <link rel="preload" href="%PUBLIC_URL%/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <style>
+      /* Instrument Sans (SIL Open Font License), self-hosted: one variable woff2,
+         latin subset, used at two weights (400 and 600). */
+      @font-face {
+        font-family: 'Instrument Sans';
+        font-style: normal;
+        font-weight: 400 600;
+        font-display: swap;
+        src: url('%PUBLIC_URL%/fonts/instrument-sans-latin.woff2') format('woff2');
+        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+      }
+    </style>
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Iheb Ncir" />
+    <meta property="og:title" content="Iheb Ncir | Telecommunications Engineering Student & Full-Stack Developer" />
+    <meta property="og:description" content="Second-year telecommunications engineering student at ENET'Com Sfax and full-stack developer. Projects in web security, machine-learning intrusion detection and full-stack web apps." />
+    <meta property="og:url" content="https://ihebncir.tech/" />
+    <meta property="og:image" content="https://ihebncir.tech/portrait.jpg" />
+    <meta property="og:image:alt" content="Portrait of Iheb Ncir" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Iheb Ncir | Telecommunications Engineering Student & Full-Stack Developer" />
+    <meta name="twitter:description" content="Second-year telecommunications engineering student at ENET'Com Sfax and full-stack developer. Projects in web security, machine-learning intrusion detection and full-stack web apps." />
+    <meta name="twitter:image" content="https://ihebncir.tech/portrait.jpg" />
+
+  </head>
+  <body>
+    <noscript>You need to enable JavaScript to see this portfolio.</noscript>
+    <div id="root"></div>
+  </body>
+</html>
